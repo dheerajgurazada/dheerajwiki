@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dheeraj Gurazada</title>
-<meta name="description" content="Dheeraj Gurazada — MS Computer Engineering at NC State. Design Verification, Silicon & System Validation, Embedded Firmware Validation.">
+<meta name="description" content="Dheeraj Gurazada — MS Computer Engineering at NC State. Design Verification, Silicon & Firmware Validation, CPU Architecture.">
 <meta property="og:title" content="Dheeraj Gurazada — Silicon Verification & Validation">
 <meta property="og:description" content="From airbag ECUs at Bosch to out-of-order CPUs at NC State.">
 <meta property="og:image" content="https://dheeraj.wiki/assets/profile.jpg">
@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
 
@@ -30,7 +30,7 @@
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
     <nav id="menu">
       <a href="#about">About</a>
-      <a href="#now">Now</a>
+      <a href="#projects">Projects</a>
       <a href="#experience">Experience</a>
       <a href="#education">Education</a>
       <a href="#skills">Skills</a>
@@ -50,12 +50,13 @@
         <p class="hello mono reveal">Hi, I'm</p>
         <h1 class="reveal">Dheeraj <span class="grad">Gurazada</span></h1>
         <p class="roles reveal">
-          <span>Design Verification</span><span>Silicon &amp; System Validation</span><span>Embedded Firmware</span>
+          <span>Design Verification</span><span>Silicon &amp; Firmware Validation</span><span>CPU Architecture</span>
         </p>
         <p class="tagline reveal">I make sure silicon does what it promises.</p>
         <p class="lede reveal">
-          2.5+ years validating safety-critical <b>Airbag ECUs at Bosch</b>, now an MS Computer Engineering student at
-          <b>NC State</b>, building at the boundary of RTL design, UVM verification and computer architecture.
+          2.5 years of hardware validation and lab debug on safety-critical <b>Airbag ECUs at Bosch</b>, now an MS Computer
+          Engineering student at <b>NC State</b> working across RTL design, UVM/SVA verification, RTOS-based embedded firmware
+          and C++ microarchitecture simulators.
         </p>
         <div class="actions reveal">
           <a class="btn primary" href="assets/Dheeraj_Gurazada_Resume.pdf" target="_blank" rel="noopener">View Résumé</a>
@@ -84,9 +85,9 @@
     </div>
 
     <div class="wrap stats">
-      <div class="stat reveal"><span class="num" data-count="2.5" data-suffix="+">0</span><p>years validating safety-critical ECUs</p></div>
+      <div class="stat reveal"><span class="num" data-count="2.5">0</span><p>years validating safety-critical airbag ECUs</p></div>
       <div class="stat reveal"><span class="num" data-count="50" data-suffix="+">0</span><p>hardware / firmware defects root-caused</p></div>
-      <div class="stat reveal"><span class="num" data-count="95" data-suffix="%">0</span><p>functional coverage with UVM</p></div>
+      <div class="stat reveal"><span class="num" data-count="6">0</span><p>hardware &amp; architecture projects this fall</p></div>
       <div class="stat reveal"><span class="num" data-count="50" data-suffix="%">0</span><p>SIL verification effort automated away</p></div>
     </div>
 
@@ -102,18 +103,19 @@
         <div class="about-text reveal">
           <p>I like hardware that has to be right the first time. At Bosch, that meant airbag controllers, where a missed
             fault isn't a bug report, it's a safety issue. I spent two and a half years on HIL and SIL benches injecting faults,
-            reading DTCs over UDS and chasing signals with scopes, logic analyzers and JTAG until each failure had a root cause.</p>
-          <p>Along the way I kept going deeper into the chip: an image-dehazing accelerator on an FPGA in Taiwan, a
-            UVM testbench for an AMBA APB slave, and now a cycle-accurate out-of-order processor simulator at NC State.</p>
-          <p>My goal is to bring that <b>validation-first mindset</b> to pre-silicon design verification and post-silicon validation.</p>
+            reading DTCs over UDS and probing signals with oscilloscopes until each failure had a root cause.</p>
+          <p>Along the way I kept going deeper into the chip: an image-dehazing accelerator on an FPGA in Taiwan and a
+            UVM testbench for an APB slave. At NC State, that's now a pipelined CNN accelerator taken through Synopsys Design Compiler,
+            out-of-order core, cache and branch-predictor simulators in C++, and fault-tolerant RTOS firmware on Arm Cortex-M0+.</p>
+          <p>My goal is to bring that <b>validation-first mindset</b> to design verification, silicon and firmware validation, and CPU architecture.</p>
         </div>
         <div class="terminal reveal" aria-label="Quick facts">
           <div class="term-bar"><i></i><i></i><i></i><span>~/dheeraj — zsh</span></div>
           <pre class="term-body"><span class="p">$</span> whoami
 Sai Siva Naga Dheeraj Gurazada
 <span class="p">$</span> cat focus.txt
-Design Verification · Silicon Validation
-Embedded Firmware Validation
+Design Verification · CPU Architecture
+Silicon &amp; Firmware Validation
 <span class="p">$</span> locate --history
 Thanjavur → Taoyuan, TW → Coimbatore
 → <span class="hl">Raleigh, NC</span>
@@ -134,46 +136,62 @@ Thanjavur → Taoyuan, TW → Coimbatore
     </div>
   </section>
 
-  <!-- NOW / CURRENT PROJECTS -->
-  <section id="now" class="section">
+  <!-- PROJECTS -->
+  <section id="projects" class="section">
     <div class="wrap">
-      <p class="kicker reveal">02 · Now</p>
-      <h2 class="reveal">Currently building</h2>
+      <p class="kicker reveal">02 · Projects</p>
+      <h2 class="reveal">What I built this fall</h2>
 
-      <article class="feature reveal">
-        <div class="feature-head">
-          <div>
-            <span class="badge live"><span class="dot"></span> In progress</span>
-            <h3>Out-of-Order Superscalar Processor Simulator</h3>
-            <p class="muted mono small">C++ · Aug 2026 – present</p>
+      <div class="feature-grid">
+        <article class="feature reveal">
+          <span class="badge">ASIC · Fall 2026</span>
+          <h3>Pipelined CNN Feature-Extraction Accelerator</h3>
+          <p class="muted mono small">SystemVerilog · Synopsys Design Compiler · OpenRAM</p>
+          <ul class="pts">
+            <li>Synthesizable accelerator running <b>eight 4×4 convolution kernels</b> over a 32×32 int8 image, then Leaky ReLU, 2×2 average pooling and saturating int8 clipping into eight 15×15 feature maps.</li>
+            <li>MAC array, 32-bit accumulators, shift-based divide and FSM control streaming over a byte-serial <b>MSB-first DRAM burst interface</b>, with <b>OpenRAM SRAM</b> as on-chip scratchpad.</li>
+            <li>Pipelined to fit a <b>~3,700-cycle budget</b>; synthesized in Design Compiler, closing setup/hold timing in a single pass with no latches or combinational loops.</li>
+          </ul>
+          <div class="tags"><span>SystemVerilog</span><span>MAC Array</span><span>FSM</span><span>SRAM</span><span>Synthesis</span><span>STA</span></div>
+        </article>
+
+        <article class="feature reveal">
+          <span class="badge">Microarchitecture · Fall 2026</span>
+          <h3>Out-of-Order Superscalar Processor Simulator</h3>
+          <p class="muted mono small">C++ · cycle-accurate · trace-driven</p>
+          <ul class="pts">
+            <li>N-wide out-of-order core with a <b>9-stage pipeline</b>: register renaming (RMT + ARF), an issue queue with oldest-first select and wakeup, and a <b>reorder buffer</b> for in-order retirement.</li>
+            <li>Pipelined functional units (1/2/5-cycle latencies) with result bypassing; swept ROB, IQ and width to measure <b>IPC</b>, matching reference timing exactly.</li>
+          </ul>
+          <div class="pipeline nine" aria-label="Pipeline stages: Fetch, Decode, Rename, RegRead, Dispatch, Issue, Execute, Writeback, Retire">
+            <div class="stage">FE</div><div class="stage">DE</div><div class="stage">RN</div><div class="stage">RR</div><div class="stage">DI</div>
+            <div class="stage">IS</div><div class="stage">EX</div><div class="stage">WB</div><div class="stage">RT</div>
+            <div class="instr i1">add</div><div class="instr i2">lw</div><div class="instr i3">mul</div><div class="instr i4">beq</div>
           </div>
-        </div>
-        <p>A cycle-accurate, trace-driven model of a superscalar out-of-order core with register renaming, an issue queue
-          and a reorder buffer. I sweep pipeline width, ROB size and issue-queue size to measure how each one moves <b>IPC</b>.</p>
+          <div class="tags"><span>Register Renaming</span><span>Issue Queue</span><span>ROB</span><span>Bypassing</span><span>IPC</span></div>
+        </article>
+      </div>
 
-        <div class="pipeline" aria-label="Pipeline stages: Fetch, Decode, Rename, Dispatch, Issue, Execute, Writeback, Retire">
-          <div class="stage">FE</div><div class="stage">DE</div><div class="stage">RN</div><div class="stage">DI</div>
-          <div class="stage">IS</div><div class="stage">EX</div><div class="stage">WB</div><div class="stage">RT</div>
-          <div class="instr i1">add</div><div class="instr i2">lw</div><div class="instr i3">mul</div><div class="instr i4">beq</div>
-        </div>
-        <div class="tags"><span>Register Renaming</span><span>ROB</span><span>Issue Queue</span><span>IPC Analysis</span><span>C++</span></div>
-      </article>
-
-      <div class="now-grid">
+      <div class="proj-grid">
         <article class="mini reveal">
-          <div class="mini-ico">◈</div>
-          <h4>ASIC &amp; FPGA Design with Verilog</h4>
-          <p>Graduate coursework at NC State: RTL through synthesis, timing and FPGA implementation.</p>
+          <div class="mini-top"><span class="mini-ico">▦</span><span class="mono small muted">C++</span></div>
+          <h4>Multi-Level Cache Hierarchy Simulator with Stream-Buffer Prefetching</h4>
+          <p>Configurable L1/L2 simulator with LRU and write-back/write-allocate, plus an N×M stream-buffer prefetcher; evaluated miss rate and <b>average access time</b>.</p>
         </article>
         <article class="mini reveal">
-          <div class="mini-ico">⌬</div>
-          <h4>Microprocessor Architecture</h4>
-          <p>Pipelining, branch prediction, caches and memory hierarchy, feeding straight into the simulator.</p>
+          <div class="mini-top"><span class="mini-ico">⑂</span><span class="mono small muted">C++</span></div>
+          <h4>Branch Predictor Simulator: Bimodal, Gshare, Hybrid</h4>
+          <p>Saturating 2-bit counters, gshare (global history XOR PC) and a hybrid with a chooser table; compared misprediction rates across table sizes and history lengths.</p>
         </article>
         <article class="mini reveal">
-          <div class="mini-ico">⫶</div>
-          <h4>Parallel Computer Architecture</h4>
-          <p>Multicore, coherence and interconnects: how many cores share one truth.</p>
+          <div class="mini-top"><span class="mini-ico">⚡</span><span class="mono small muted">C · Keil RTX5 · Cortex-M0+</span></div>
+          <h4>Fault-Tolerant RTOS Constant-Current LED Driver</h4>
+          <p>Multithreaded RTX5 firmware on an NXP KL25Z running a closed-loop PID buck converter. Fixed ISR/thread races, and hardened it against corrupted gains (majority voting), disabled interrupts (<b>watchdog</b>) and flooded queues (timeouts).</p>
+        </article>
+        <article class="mini reveal">
+          <div class="mini-top"><span class="mini-ico">∿</span><span class="mono small muted">C · Cortex-M0+</span></div>
+          <h4>Triggered Analog Data Logger with UART CLI</h4>
+          <p>Interrupt-driven KL25Z firmware with a timer-triggered 16-bit ADC (5–1000 µs period) and a 4-state FSM, controlled through a 115.2 kbaud UART CLI; met <b>&lt;10 µs trigger latency</b>.</p>
         </article>
       </div>
     </div>
@@ -193,17 +211,17 @@ Thanjavur → Taoyuan, TW → Coimbatore
               <div class="logo"><img src="assets/bosch-mark.jpg" alt="Bosch logo"></div>
               <div class="job-title">
                 <h3>Bosch Global Software Technologies</h3>
-                <p class="role">Associate Software Engineer: Embedded Systems (V&amp;V)</p>
+                <p class="role">Associate Software Engineer: Airbag ECU Validation</p>
               </div>
               <p class="meta mono">Jan 2024 – Jul 2026<br>Coimbatore, India</p>
             </div>
             <ul>
-              <li>Validated <b>ISO 26262</b> safety-critical Airbag ECU hardware and firmware against requirements, writing Python and Perl test scripts to verify CAN/UDS communication across HIL and SIL benches.</li>
-              <li>Root-caused ECU failures by injecting faults, reading DTCs via UDS and probing signals with oscilloscopes, logic analyzers and JTAG, reporting <b>50+ defects</b>.</li>
-              <li>Automated nightly regression in <b>Jenkins</b> across HIL and SIL benches, cutting manual verification effort by <b>30%</b> (HIL) and <b>50%</b> (SIL).</li>
-              <li>Built a Python DBC analysis tool and an AI-assisted code review assistant, cutting redundant manual work by <b>40%</b>.</li>
+              <li>Validated safety-critical <b>Airbag ECU</b> firmware and hardware against system and software requirements, writing <b>Perl and Python</b> test scripts to verify CAN/UDS communication and signal behavior across HIL and SIL environments.</li>
+              <li>Debugged ECU failures across the hardware/firmware boundary: injected faults, read <b>DTCs via UDS</b> and probed signals with oscilloscopes, isolating root causes and reporting <b>50+ defects</b> to development teams.</li>
+              <li>Automated nightly regression in <b>Jenkins</b> across HIL and SIL test benches, cutting manual verification effort by <b>30%</b> in HIL and <b>50%</b> in SIL.</li>
+              <li>Built a <b>DBC analysis tool</b> and an <b>AI-assisted code review assistant</b>, reducing redundant manual work by <b>40%</b>.</li>
             </ul>
-            <div class="tags"><span>HIL / SIL</span><span>CAN · UDS</span><span>JTAG</span><span>Python</span><span>Perl</span><span>Jenkins</span><span>CANoe</span></div>
+            <div class="tags"><span>HIL / SIL</span><span>CAN · UDS</span><span>Oscilloscope</span><span>Fault Injection</span><span>Python</span><span>Perl</span><span>Jenkins</span><span>CANoe</span></div>
           </div>
         </article>
 
@@ -216,11 +234,11 @@ Thanjavur → Taoyuan, TW → Coimbatore
                 <h3>Maven Silicon</h3>
                 <p class="role">Design and Verification Trainee</p>
               </div>
-              <p class="meta mono">Jun 2023 – Dec 2023<br>Remote</p>
+              <p class="meta mono">Jun 2023 – Dec 2023<br>Online</p>
             </div>
             <ul>
-              <li>Built a <b>UVM testbench</b> for an AMBA APB slave RAM with an active agent (sequencer, driver, monitor), a scoreboard with reference model and a coverage subscriber. Ran directed tests plus 400 constrained-random transactions to reach <b>95% functional coverage</b>.</li>
-              <li>Designed a synthesizable <b>1×3 packet router</b> in Verilog with header-based address decoding, FSM control, per-port FIFO buffering, parity checking and reset handling.</li>
+              <li>Developed a <b>UVM testbench</b> for an APB slave RAM with an active agent (sequencer, driver, monitor), a scoreboard with a reference model and a coverage subscriber. Ran directed tests plus <b>400 constrained-random</b> transactions to reach <b>85% functional coverage</b>.</li>
+              <li>Designed a synthesizable <b>1×3 packet router</b> in Verilog with address decoding, FSM-based control, FIFO buffering and reset handling.</li>
             </ul>
             <div class="tags"><span>SystemVerilog</span><span>UVM</span><span>AMBA APB</span><span>Verilog</span><span>Questa</span></div>
           </div>
@@ -240,8 +258,8 @@ Thanjavur → Taoyuan, TW → Coimbatore
                 <p class="meta mono">Feb 2023 – Jul 2023<br>Taoyuan, Taiwan</p>
               </div>
               <ul>
-                <li>Designed an <b>image dehazing hardware accelerator</b> in Verilog with a line-buffer-less architecture, cutting on-chip memory for airlight estimation from <b>4–8 line buffers to zero</b>.</li>
-                <li>Implemented and validated synthesizable RTL on a <b>Xilinx PYNQ-Z2 FPGA</b> through an end-to-end MATLAB → RTL → Vivado flow.</li>
+                <li>Designed a hardware-efficient <b>image dehazing accelerator</b> in Verilog with a <b>line-buffer-less architecture</b>, cutting on-chip memory for airlight estimation from <b>4–8 line buffers to zero</b> versus prior hardware implementations.</li>
+                <li>Developed and validated synthesizable RTL on a <b>Xilinx PYNQ-Z2 FPGA</b>, building an end-to-end MATLAB → RTL → Vivado flow and evaluating the architecture for hardware resource efficiency.</li>
               </ul>
               <div class="tags"><span>Verilog</span><span>FPGA</span><span>Vivado</span><span>MATLAB</span></div>
             </div>
@@ -275,7 +293,7 @@ Thanjavur → Taoyuan, TW → Coimbatore
               </div>
             </div>
             <p class="meta-line mono">Aug 2026 – May 2028 (exp.) · Raleigh, NC</p>
-            <div class="tags"><span>ASIC &amp; FPGA Design</span><span>Microprocessor Architecture</span><span>Parallel Architecture</span></div>
+            <div class="tags"><span>ECE 564 · ASIC &amp; FPGA Design with Verilog</span><span>ECE 563 · Microprocessor Architecture</span><span>ECE 506 · Parallel Computer Architecture</span><span>ECE 560 · Embedded System Architectures</span></div>
           </div>
         </article>
         <article class="edu reveal">
@@ -303,24 +321,32 @@ Thanjavur → Taoyuan, TW → Coimbatore
       <h2 class="reveal">Toolkit</h2>
       <div class="skills">
         <div class="skill reveal">
-          <h4><span class="mono">01</span> Design &amp; Verification</h4>
-          <div class="tags"><span>Verilog</span><span>SystemVerilog</span><span>UVM</span><span>SVA</span><span>Functional Coverage</span><span>Constrained-Random</span><span>Scoreboards</span><span>Reference Models</span><span>AMBA APB</span><span>FSM</span><span>FIFO</span><span>Synthesis</span><span>FPGA Prototyping</span></div>
+          <h4><span class="mono">01</span> RTL Design &amp; Verification</h4>
+          <div class="tags"><span>Verilog</span><span>SystemVerilog</span><span>UVM</span><span>SVA</span><span>Functional Coverage</span><span>Constrained-Random</span><span>Scoreboards / Ref Models</span><span>FSM Design</span><span>Pipelining</span><span>FIFOs</span><span>SRAM Integration</span></div>
         </div>
         <div class="skill reveal">
-          <h4><span class="mono">02</span> Validation &amp; Lab Debug</h4>
-          <div class="tags"><span>HIL</span><span>SIL</span><span>Requirements-Based Testing</span><span>Test Automation</span><span>Fault Injection</span><span>Root-Cause Analysis</span><span>JTAG</span><span>Oscilloscope</span><span>Logic Analyzer</span></div>
+          <h4><span class="mono">02</span> EDA &amp; FPGA Tools</h4>
+          <div class="tags"><span>Synopsys Design Compiler</span><span>Static Timing Analysis</span><span>Setup / Hold</span><span>Questa</span><span>ModelSim</span><span>Xilinx Vivado</span><span>Xilinx PYNQ-Z2</span></div>
         </div>
         <div class="skill reveal">
-          <h4><span class="mono">03</span> Embedded &amp; Protocols</h4>
-          <div class="tags"><span>ECU Validation</span><span>CAN</span><span>CAN FD</span><span>UDS</span><span>J1939</span><span>UART</span><span>DBC</span><span>DTC Diagnostics</span></div>
+          <h4><span class="mono">03</span> Hardware Validation &amp; Lab Debug</h4>
+          <div class="tags"><span>HIL / SIL</span><span>Requirements-Based Testing</span><span>Fault Injection</span><span>Root-Cause Analysis</span><span>JTAG</span><span>Oscilloscope</span><span>Logic Analyzer</span><span>Analog Discovery 3</span><span>CANoe</span><span>ECU-TEST</span><span>TurboLIFT</span></div>
         </div>
         <div class="skill reveal">
-          <h4><span class="mono">04</span> Computer Architecture</h4>
-          <div class="tags"><span>Pipelining</span><span>Out-of-Order Execution</span><span>Register Renaming</span><span>ROB</span><span>Issue Queue</span><span>Caches</span></div>
+          <h4><span class="mono">04</span> Embedded Systems</h4>
+          <div class="tags"><span>Arm Cortex-M0+ (NXP KL25Z)</span><span>CMSIS-RTOS2 / Keil RTX5</span><span>ISRs</span><span>ADC / DAC</span><span>DMA</span><span>PWM / Timers</span><span>UART</span><span>Watchdog Timer</span><span>Keil MDK / µVision</span><span>HardFault Debug</span></div>
+        </div>
+        <div class="skill reveal">
+          <h4><span class="mono">05</span> Computer Architecture</h4>
+          <div class="tags"><span>Out-of-Order Execution</span><span>Register Renaming</span><span>Issue Queue</span><span>Reorder Buffer</span><span>Branch Prediction</span><span>Cache Hierarchy &amp; Prefetching</span><span>Cache Coherence (MSI/MESI/MOESI/Dragon, Directory)</span><span>Memory Consistency</span><span>GPU Architecture</span></div>
+        </div>
+        <div class="skill reveal">
+          <h4><span class="mono">06</span> Protocols</h4>
+          <div class="tags"><span>CAN</span><span>CAN FD</span><span>UDS</span><span>J1939</span><span>UART</span><span>DBC</span></div>
         </div>
         <div class="skill wide reveal">
-          <h4><span class="mono">05</span> Programming &amp; Tools</h4>
-          <div class="tags"><span>C</span><span>C++</span><span>Python</span><span>Perl</span><span>MATLAB</span><span>Linux</span><span>Jenkins</span><span>Questa</span><span>ModelSim</span><span>Vivado</span><span>CANoe</span><span>ECU-TEST</span><span>TurboLIFT</span></div>
+          <h4><span class="mono">07</span> Programming &amp; Automation</h4>
+          <div class="tags"><span>C</span><span>C++</span><span>Python</span><span>Perl</span><span>MATLAB</span><span>OpenMP</span><span>CUDA</span><span>Linux</span><span>Make</span><span>GDB</span><span>Git</span><span>Jenkins</span><span>Regression Automation</span></div>
         </div>
       </div>
     </div>
@@ -355,12 +381,12 @@ Thanjavur → Taoyuan, TW → Coimbatore
         <article class="ach pub reveal spot">
           <span class="ach-k">Publication · IEEE ICASSP 2023</span>
           <h3>Revisiting the Utility of Spectral Measures on Spoken Text Recognition</h3>
-          <p>Peer-reviewed paper at the IEEE International Conference on Acoustics, Speech and Signal Processing.</p>
+          <p>Co-authored with Prof. V. Elamaran: an FFT-based spectral analysis method for voiced/unvoiced consonant classification that improves speech recognition accuracy.</p>
         </article>
 
         <article class="ach reveal spot"><span class="ach-k">Automation</span><h3>30% / 50%</h3><p>Manual verification effort cut on HIL / SIL benches.</p></article>
-        <article class="ach reveal spot"><span class="ach-k">Quality</span><h3>50+ defects</h3><p>Root-caused on ISO 26262 airbag ECUs.</p></article>
-        <article class="ach reveal spot"><span class="ach-k">Tooling</span><h3>40% less</h3><p>Redundant manual work, via Python and AI tooling.</p></article>
+        <article class="ach reveal spot"><span class="ach-k">Quality</span><h3>50+ defects</h3><p>Root-caused on safety-critical airbag ECUs.</p></article>
+        <article class="ach reveal spot"><span class="ach-k">Tooling</span><h3>40% less</h3><p>Redundant manual work, via a DBC analysis tool and AI code review.</p></article>
         <article class="ach reveal spot"><span class="ach-k">Global</span><h3>3 countries</h3><p>Studied and worked in India, Taiwan and the US.</p></article>
       </div>
     </div>
@@ -372,7 +398,7 @@ Thanjavur → Taoyuan, TW → Coimbatore
       <div class="contact-card reveal">
         <p class="kicker">07 · Contact</p>
         <h2>Let's build something <span class="grad">that works the first time.</span></h2>
-        <p class="muted">Looking for Summer 2027 internships in Design Verification, Silicon &amp; System Validation, or Embedded Firmware Validation.</p>
+        <p class="muted">Looking for Summer 2027 internships in design verification, silicon / firmware validation, or CPU architecture.</p>
         <div class="actions center">
           <a class="btn primary" href="mailto:sguraza@ncsu.edu">sguraza@ncsu.edu</a>
           <a class="btn" href="https://www.linkedin.com/in/dheerajgurazada" target="_blank" rel="noopener">LinkedIn ↗</a>
@@ -388,6 +414,6 @@ Thanjavur → Taoyuan, TW → Coimbatore
   <div class="wrap"><span class="mono">© 2026 Dheeraj Gurazada</span><span class="mono muted">Raleigh, NC · built by hand, verified twice</span></div>
 </footer>
 
-<script src="script.js?v=6"></script>
+<script src="script.js?v=8"></script>
 </body>
 </html>
